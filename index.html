@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a5389">
+<title>بي سمارت — حضور الأكاديمية</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#4a5389; --indigo-d:#39406e; --indigo-l:#eaecf4;
+  --green:#10b981; --green-l:#e7f8f2; --red:#ef4444; --red-l:#fdecec;
+  --bg:#f8fafc; --ink:#1a2035; --muted:#6b7390; --line:#e6e9f2; --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;background:#eaeef7;color:var(--ink);line-height:1.55;direction:rtl}
+button,input,select{font-family:inherit;font-size:inherit}
+.app{max-width:560px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:92px;box-shadow:0 0 60px rgba(26,32,53,.10);position:relative;overflow-x:hidden}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(248,250,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo-mark{width:40px;height:40px;display:grid;place-items:center;flex:0 0 auto}
+.logo-mark img{display:block;height:38px;width:auto}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.brand span{font-size:9.5px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.top .academy{margin-inline-start:auto;font-size:11.5px;color:var(--indigo);background:var(--indigo-l);padding:6px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
+/* screens */
+.screen{display:none;padding:16px 16px 8px;animation:fade .22s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1,h2,h3,p{margin:0}
+.h-title{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.h-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 1px 2px rgba(26,32,53,.05),0 10px 26px rgba(26,32,53,.05)}
+.card+.card{margin-top:12px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}
+.sec-head h2{font-size:15px;font-weight:800}
+.sec-head .link{font-size:12px;color:var(--indigo);font-weight:700;background:none;border:0;padding:0;cursor:pointer}
+/* hero */
+.hero{background:linear-gradient(150deg,#4a5389,#5a63a0 55%,#4a5389);color:#fff;border-radius:22px;padding:18px;box-shadow:0 16px 34px rgba(74,83,137,.30);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07);top:-70px;left:-40px}
+.hero .tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:99px}
+.hero h1{font-size:19px;font-weight:800;margin-top:12px}
+.hero .date{font-size:12px;opacity:.82;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:rgba(255,255,255,.13);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.stat span{font-size:10.5px;opacity:.85}
+/* quick actions */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:9px;cursor:pointer;text-align:right;font-weight:700;font-size:13px;color:var(--ink);transition:.15s}
+.qa:active{transform:scale(.98)}
+.qa i{width:34px;height:34px;border-radius:10px;background:var(--indigo-l);display:grid;place-items:center;flex:0 0 auto}
+.qa.primary{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.qa.primary i{background:rgba(255,255,255,.18)}
+/* branch rows */
+.branch{display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+.branch:active{transform:scale(.99)}
+.branch .ico{width:44px;height:44px;border-radius:13px;background:var(--indigo-l);display:grid;place-items:center;flex:0 0 auto}
+.branch .txt{flex:1;min-width:0}
+.branch .txt b{display:block;font-size:14px;font-weight:800}
+.branch .txt span{font-size:11.5px;color:var(--muted)}
+.branch .arrow{color:#c3c9dd;flex:0 0 auto}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--green-l);color:#0b7d5a}
+.chip.grey{background:var(--indigo-l);color:var(--indigo)}
+.chip.red{background:var(--red-l);color:#b91c1c}
+/* groups */
+.grp{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.grp .bar{width:4px;border-radius:4px;background:var(--indigo);align-self:stretch;flex:0 0 auto;opacity:.9}
+.grp .txt{flex:1;min-width:0}
+.grp b{font-size:14px;font-weight:800;display:block}
+.grp .meta{font-size:11.5px;color:var(--muted);margin-top:1px}
+.grp .row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+/* trainee rows */
+.tr{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}
+.av{width:38px;height:38px;border-radius:50%;background:var(--indigo-l);color:var(--indigo);display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto}
+.tr .txt{flex:1;min-width:0}
+.tr .txt b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .txt span{font-size:11px;color:var(--muted);direction:ltr;display:inline-block}
+.qr-btn{background:var(--indigo-l);color:var(--indigo);border:0;border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;cursor:pointer;flex:0 0 auto}
+.qr-btn:active{transform:scale(.96)}
+/* pills / filters */
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.pill.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px;font-size:14px;font-weight:800;cursor:pointer;background:var(--indigo);color:#fff;box-shadow:0 10px 22px rgba(74,83,137,.24)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:#fff;color:var(--indigo);border:1px solid var(--line);box-shadow:none}
+.btn.green{background:var(--green);box-shadow:0 10px 22px rgba(16,185,129,.26)}
+.btn.small{padding:10px;font-size:12.5px;border-radius:12px}
+/* scanner */
+.scan-wrap{position:relative;border-radius:20px;overflow:hidden;background:#111827;aspect-ratio:1/1;display:grid;place-items:center}
+#reader{width:100%!important;height:100%!important;border:0!important}
+#reader video{object-fit:cover!important;width:100%!important;height:100%!important}
+#reader__dashboard,#reader__scan_region img,#reader__header_message{display:none!important}
+#reader__scan_region{background:transparent!important}
+.frame{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center}
+.frame .box{width:66%;aspect-ratio:1/1;position:relative}
+.frame .box i{position:absolute;width:30px;height:30px;border:3px solid #fff;border-radius:6px;opacity:.95}
+.frame .box i:nth-child(1){top:0;right:0;border-left:0;border-bottom:0}
+.frame .box i:nth-child(2){top:0;left:0;border-right:0;border-bottom:0}
+.frame .box i:nth-child(3){bottom:0;right:0;border-left:0;border-top:0}
+.frame .box i:nth-child(4){bottom:0;left:0;border-right:0;border-top:0}
+.scan-idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cbd5e1;font-size:12.5px;padding:24px;background:linear-gradient(160deg,#1f2937,#111827)}
+.scan-idle svg{opacity:.55;margin-bottom:10px}
+.manual{display:flex;gap:8px;margin-top:12px}
+.manual input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;background:#fff;direction:ltr;text-align:left}
+.manual input:focus{outline:2px solid var(--indigo-l);border-color:var(--indigo)}
+/* dashboard */
+.bar-track{height:8px;border-radius:99px;background:var(--light);overflow:hidden;display:flex;margin-top:10px}
+.bar-track i{display:block;height:100%}
+.bar-track i.p{background:var(--green)}
+.bar-track i.a{background:#f1c3c3}
+.mini{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.mini b{color:var(--ink)}
+.absent{margin-top:10px;background:var(--red-l);border-radius:12px;padding:10px 12px}
+.absent .t{font-size:11px;font-weight:800;color:#b91c1c;margin-bottom:5px}
+.absent ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.absent li{font-size:11.5px;background:#fff;border-radius:8px;padding:3px 8px;color:#7f1d1d;font-weight:600}
+/* parent */
+.sel{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink)}
+.hist{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.hist:first-child{border-top:0}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.dot.p{background:var(--green)}
+.dot.a{background:#e4a3a3}
+.hist .txt{flex:1}
+.hist b{font-size:13px;font-weight:700;display:block}
+.hist span{font-size:11px;color:var(--muted)}
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 auto;background:conic-gradient(var(--green) 0 var(--pct,80%),#eef1f8 0)}
+.ring span{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
+/* bottom nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:40}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#9aa1bb;cursor:pointer;padding:4px 0}
+.nav button.on{color:var(--indigo)}
+.nav button.on svg{stroke:var(--indigo)}
+.nav svg{stroke:#9aa1bb;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* modal + overlay */
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(20,26,45,.45);backdrop-filter:blur(3px)}
+.sheet.open{display:flex}
+.sheet .body{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px;text-align:center;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px)}to{transform:none}}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:inline-block;margin:12px 0 6px}
+.qr-box img,.qr-box canvas{display:block;width:210px;height:210px}
+.tid{font-size:11.5px;color:var(--muted);direction:ltr;letter-spacing:1px}
+.done{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:linear-gradient(160deg,#0f9d76,#10b981);color:#fff;text-align:center;padding:24px}
+.done.open{display:grid;animation:fade .18s ease}
+.done .tick{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;margin:0 auto 18px}
+.done h2{font-size:24px;font-weight:800}
+.done p{font-size:13.5px;opacity:.92;margin-top:4px}
+.done .meta{margin-top:18px;background:rgba(255,255,255,.14);border-radius:14px;padding:12px;font-size:12.5px;display:grid;gap:4px}
+.done button{margin-top:20px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:12px;padding:11px 22px;font-weight:800;font-size:13px;cursor:pointer}
+.done.warn{background:linear-gradient(160deg,#b45309,#f59e0b)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a2035;color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:88%}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.empty{text-align:center;color:var(--muted);font-size:12.5px;padding:22px 10px}
+.demo-badge{display:flex;align-items:center;gap:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:8px 12px;font-size:11.5px;font-weight:800;margin-bottom:12px;line-height:1.4}
+.demo-badge i{width:7px;height:7px;border-radius:50%;background:#f59e0b;flex:0 0 auto}
+.foot{text-align:center;font-size:10.5px;color:#a8afc6;padding:18px 0 6px}
+.foot button{background:none;border:0;color:#a8afc6;text-decoration:underline;font-size:10.5px;cursor:pointer}
+@media(min-width:720px){
+  .quick{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <!-- Logo: real mark, swap file only if it changes -->
+    <div class="logo-mark"><img src="mark.svg" alt="BE SMART" width="24" height="38"></div>
+    <div class="brand"><b>بي سمارت</b><span>BE SMART</span></div>
+    <div class="academy">أكاديمية النور</div>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <section class="screen active" id="s-home">
+    <div class="demo-badge"><i></i>بيانات تجريبية — لا يوجد طلاب حقيقيون</div>
+    <div class="hero">
+      <span class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+        نظام الحضور بالـ QR
+      </span>
+      <h1>أكاديمية النور</h1>
+      <div class="date" id="home-date">—</div>
+      <div class="stats">
+        <div class="stat"><b id="k-trainees">0</b><span>متدرب</span></div>
+        <div class="stat"><b id="k-present">0</b><span>حاضر اليوم</span></div>
+        <div class="stat"><b id="k-absent">0</b><span>غائب اليوم</span></div>
+      </div>
+    </div>
+
+    <div class="quick">
+      <button class="qa primary" onclick="go('scan')">
+        <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg></i>
+        امسح حضور
+      </button>
+      <button class="qa" onclick="go('dash')">
+        <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>
+        لوحة المالك
+      </button>
+      <button class="qa" onclick="go('parent')">
+        <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i>
+        بوابة ولي الأمر
+      </button>
+    </div>
+
+    <div class="sec-head"><h2>الفروع</h2><span class="chip grey">3 فروع</span></div>
+    <div class="branches" id="home-branches"></div>
+
+    <div class="sec-head"><h2>آخر عمليات الحضور</h2><button class="link" onclick="go('dash')">التقرير</button></div>
+    <div class="card" id="home-last"><div class="empty">لا يوجد حضور مسجل اليوم بعد</div></div>
+
+    <div class="foot">
+      نسخة تجريبية — البيانات محفوظة على جهازك فقط<br>
+      <button onclick="resetDemo()">إعادة تعيين البيانات التجريبية</button>
+    </div>
+  </section>
+
+  <!-- ================= TRAINEES ================= -->
+  <section class="screen" id="s-trainees">
+    <div id="tr-list-view">
+      <div class="demo-badge"><i></i>بيانات تجريبية — لا يوجد طلاب حقيقيون</div>
+      <h1 class="h-title">المتدربون</h1>
+      <p class="h-sub">اختر الفرع ثم المجموعة لعرض المتدربين وأكواد الحضور</p>
+      <div class="pills" id="branch-pills" style="margin-top:12px"></div>
+      <div id="groups"></div>
+    </div>
+    <div id="tr-group-view" style="display:none">
+      <div class="demo-badge"><i></i>بيانات تجريبية — لا يوجد طلاب حقيقيون</div>
+      <button class="qa" style="margin-bottom:12px" onclick="backToGroups()">
+        <i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></i>
+        كل المجموعات
+      </button>
+      <h1 class="h-title" id="g-name">—</h1>
+      <p class="h-sub" id="g-meta">—</p>
+      <div class="card" id="g-trainees" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ================= SCAN ================= -->
+  <section class="screen" id="s-scan">
+    <h1 class="h-title">تسجيل الحضور</h1>
+    <p class="h-sub">وجّه كاميرا الموبايل على كود المتدرب</p>
+
+    <div class="scan-wrap" style="margin-top:12px">
+      <div id="reader"></div>
+      <div class="scan-idle" id="scan-idle">
+        <div>
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg>
+          <div>الكاميرا متوقفة — اضغط تشغيل الكاميرا</div>
+        </div>
+      </div>
+      <div class="frame"><div class="box"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+
+    <div style="margin-top:12px" id="cam-actions">
+      <button class="btn" id="cam-btn" onclick="toggleCamera()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        تشغيل الكاميرا
+      </button>
+    </div>
+    <p class="h-sub" id="cam-note" style="margin-top:8px;text-align:center"></p>
+
+    <div class="sec-head"><h2>أو أدخل كود المتدرب</h2></div>
+    <div class="manual">
+      <input id="manual-code" placeholder="BSM-T-1001" autocomplete="off" inputmode="text">
+      <button class="btn small" style="width:auto;padding-inline:18px" onclick="manualCheck()">تسجيل</button>
+    </div>
+
+    <div class="sec-head"><h2>حضور اليوم</h2><span class="chip" id="scan-count">0</span></div>
+    <div class="card" id="scan-today"><div class="empty">لا يوجد حضور مسجل اليوم بعد</div></div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="screen" id="s-dash">
+    <h1 class="h-title">لوحة المالك</h1>
+    <p class="h-sub" id="dash-date">—</p>
+    <div class="card" style="margin-top:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><div class="h-sub">إجمالي اليوم</div><div style="font-size:26px;font-weight:800" id="d-total">0%</div></div>
+        <div style="text-align:left">
+          <div class="chip" id="d-present">0 حاضر</div>
+          <div class="chip red" id="d-absent" style="margin-top:6px">0 غائب</div>
+        </div>
+      </div>
+      <div class="bar-track" id="d-bar"><i class="p" style="width:0%"></i><i class="a" style="width:0%"></i></div>
+    </div>
+    <div class="sec-head"><h2>الحضور حسب الفرع</h2></div>
+    <div id="dash-branches"></div>
+  </section>
+
+  <!-- ================= PARENT ================= -->
+  <section class="screen" id="s-parent">
+    <h1 class="h-title">بوابة ولي الأمر</h1>
+    <p class="h-sub">سجل حضور ابنك بدون مكالمة واحدة</p>
+    <div class="card" style="margin-top:12px">
+      <label class="h-sub" for="parent-pick" style="display:block;margin-bottom:6px">اختر المتدرب</label>
+      <select class="sel" id="parent-pick" onchange="renderParent()"></select>
+    </div>
+    <div id="parent-body"></div>
+  </section>
+
+</div>
+
+<!-- QR sheet -->
+<div class="sheet" id="qr-sheet" onclick="if(event.target===this)closeQr()">
+  <div class="body">
+    <div class="h-sub">كود حضور المتدرب</div>
+    <h2 class="h-title" id="qr-name" style="margin-top:2px">—</h2>
+    <div class="qr-box" id="qr-box"></div>
+    <div class="tid" id="qr-id">—</div>
+    <p class="h-sub" id="qr-meta" style="margin-top:8px">—</p>
+    <button class="btn ghost small" style="margin-top:14px" onclick="closeQr()">إغلاق</button>
+  </div>
+</div>
+
+<!-- success overlay -->
+<div class="done" id="done">
+  <div>
+    <div class="tick" id="done-tick">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h2 id="done-title">تم تسجيل الحضور</h2>
+    <p id="done-sub">—</p>
+    <div class="meta" id="done-meta"></div>
+    <button onclick="hideDone()">تمام</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="nav">
+  <button class="on" data-s="home" onclick="go('home')">
+    <svg width="21" height="21" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>الرئيسية
+  </button>
+  <button data-s="trainees" onclick="go('trainees')">
+    <svg width="21" height="21" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.6a3.4 3.4 0 0 1 0 6.6"/></svg>المتدربون
+  </button>
+  <button data-s="scan" onclick="go('scan')">
+    <svg width="21" height="21" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg>مسح
+  </button>
+  <button data-s="dash" onclick="go('dash')">
+    <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>اللوحة
+  </button>
+  <button data-s="parent" onclick="go('parent')">
+    <svg width="21" height="21" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>ولي الأمر
+  </button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+/* =========================================================
+   بي سمارت — نسخة تجريبية (front-end only, localStorage)
+   ========================================================= */
+const ACADEMY = 'أكاديمية النور';
+const BRANCHES = [
+  {id:'nasr', name:'فرع مدينة نصر', addr:'عباس العقاد'},
+  {id:'maadi', name:'فرع المعادي', addr:'شارع 9'},
+  {id:'oct',  name:'فرع أكتوبر',  addr:'الحي السابع'}
+];
+const GROUPS = [
+  {id:'g1', bid:'nasr',  name:'كورس إنجليزي A1',      trainer:'أ. سارة منصور',  time:'السبت والثلاثاء · 5:00 م'},
+  {id:'g2', bid:'nasr',  name:'تأسيس رياض أطفال',      trainer:'أ. هبة عادل',    time:'الأحد والأربعاء · 4:00 م'},
+  {id:'g3', bid:'nasr',  name:'ICDL احترافي',          trainer:'م. كريم فتحي',   time:'الاثنين والخميس · 7:00 م'},
+  {id:'g4', bid:'maadi', name:'كورس إنجليزي B2',       trainer:'أ. منى شريف',    time:'السبت والثلاثاء · 6:30 م'},
+  {id:'g5', bid:'maadi', name:'برمجة أطفال — Scratch', trainer:'م. أحمد سمير',   time:'الجمعة · 11:00 ص'},
+  {id:'g6', bid:'oct',   name:'كورس محادثة',           trainer:'أ. ياسمين فؤاد', time:'الأحد والثلاثاء · 5:30 م'},
+  {id:'g7', bid:'oct',   name:'دبلومة محاسبة',         trainer:'أ. طارق عبد الله',time:'الاثنين والأربعاء · 6:00 م'}
+];
+const NAMES = ['يوسف أحمد','ملك محمود','عمر خالد','جنى إبراهيم','زياد مصطفى','نور الدين','حلا سامي','آدم طارق','سلمى هشام','مروان علي','لين ياسر','كريم فؤاد','رقية عمرو','حمزة شريف','تالا مجدي','سيف الدين','مي عبد الرحمن','بلال حسن','روان أيمن','إياد صابر','هنا وليد','مازن رامي','شهد عادل','أنس نبيل','جودي فتحي','طه إسلام','لمار سعيد','رامي عصام','ميرا جمال','عادل شوقي','حنين رضا','مصطفى كامل','أروى ثروت','علي ماهر','فرح أشرف','نادر عاطف'];
+const KEY = 'bsmart.v1';
+
+let S = null;               // state {attendance:[], sessions:[]}
+let trainees = [];          // derived
+let filterBid = 'all';
+let openGid = null;
+let scanner = null, scanning = false, lastScanAt = 0, doneTimer = null;
+
+/* ---------- seed ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;}}
+const rnd = mulberry32(20261205);
+
+function buildTrainees(){
+  trainees = [];
+  let n = 0;
+  GROUPS.forEach(g=>{
+    const count = 5 + (n % 2);        // 5 or 6 per group
+    for(let i=0;i<count;i++){
+      const idx = n + i;
+      trainees.push({
+        id: 'BSM-T-' + (1001 + idx),
+        name: NAMES[idx % NAMES.length],
+        phone: '010' + String(20000000 + idx * 137731).slice(0,8),
+        gid: g.id, bid: g.bid
+      });
+    }
+    n += count;
+  });
+}
+
+function dayKey(d){ const x = new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
+function isFriday(d){ return new Date(d).getDay()===5; }
+
+function seed(){
+  const sessions = [], attendance = [];
+  const now = new Date();
+  for(let back=21; back>=0; back--){
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back, 17, 0, 0);
+    if(isFriday(d)) continue;
+    GROUPS.forEach((g, gi)=>{
+      const st = new Date(d.getTime() + (gi%3)*45*60000);
+      sessions.push({gid:g.id, bid:g.bid, ts: st.toISOString()});
+      if(back === 0){                              // today: part of the day already scanned
+        const base = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9, 0, 0).getTime();
+        trainees.filter(t=>t.gid===g.id).forEach((t, ti)=>{
+          if(rnd() < 0.6){
+            const at = new Date(Math.min(base + Math.floor(rnd()*330)*60000, Date.now() - 5*60000));
+            attendance.push({tid:t.id, gid:g.id, bid:g.bid, ts: at.toISOString()});
+          }
+        });
+        return;
+      }
+      trainees.filter(t=>t.gid===g.id).forEach((t, ti)=>{
+        const p = rnd();
+        if(p > 0.14){                              // ~86% attendance
+          const at = new Date(st.getTime() + Math.floor(rnd()*20)*60000 - 8*60000);
+          attendance.push({tid:t.id, gid:g.id, bid:g.bid, ts: at.toISOString()});
+        }
+      });
+    });
+  }
+  S = {attendance, sessions};
+  save();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  buildTrainees();
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ S = JSON.parse(raw); if(S && S.sessions && S.sessions.length) return; }
+  }catch(e){}
+  seed();
+}
+
+/* ---------- lookups ---------- */
+const byId = id => trainees.find(t=>t.id===id);
+const groupOf = t => GROUPS.find(g=>g.id===t.gid) || {};
+const branchOf = id => BRANCHES.find(b=>b.id===id) || {name:'—'};
+const todayStr = () => dayKey(new Date());
+function presentToday(tid){ const tk = todayStr(); return S.attendance.find(a=>a.tid===tid && dayKey(a.ts)===tk); }
+function presentTodayAll(){ const tk = todayStr(); return S.attendance.filter(a=>dayKey(a.ts)===tk); }
+function branchTrainees(bid){ return trainees.filter(t=>t.bid===bid); }
+
+/* ---------- formatting ---------- */
+const AR_D = {weekday:'long', day:'numeric', month:'long'};
+const AR_DY = {weekday:'long', day:'numeric', month:'long', year:'numeric'};
+const fmtDate = ts => new Date(ts).toLocaleDateString('ar-EG-u-nu-latn', AR_D);
+const fmtDateY = ts => new Date(ts).toLocaleDateString('ar-EG-u-nu-latn', AR_DY);
+const fmtTime = ts => new Date(ts).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
+const initial = name => name.trim().charAt(0);
+const maskPhone = p => { p = String(p||''); return p.length < 7 ? '•'.repeat(p.length) : p.slice(0,3) + '•'.repeat(p.length-6) + p.slice(-3); };
+
+/* ---------- navigation ---------- */
+function go(s){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  const el = document.getElementById('s-'+s); if(el) el.classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on', b.dataset.s===s));
+  try{ history.replaceState(null,'','#'+s); }catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(s==='home') renderHome();
+  if(s==='trainees') renderTrainees();
+  if(s==='scan') renderScan();
+  if(s==='dash') renderDash();
+  if(s==='parent') renderParentPicker();
+  if(s!=='scan') stopCamera(true);
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  document.getElementById('home-date').textContent = new Date().toLocaleDateString('ar-EG-u-nu-latn', AR_DY);
+  const p = presentTodayAll().length;
+  document.getElementById('k-trainees').textContent = trainees.length;
+  document.getElementById('k-present').textContent = p;
+  document.getElementById('k-absent').textContent = Math.max(0, trainees.length - p);
+
+  document.getElementById('home-branches').innerHTML = BRANCHES.map(b=>{
+    const ts = branchTrainees(b.id);
+    const pr = ts.filter(t=>presentToday(t.id)).length;
+    const gs = GROUPS.filter(g=>g.bid===b.id).length;
+    return `<div class="card branch" onclick="openBranch('${b.id}')">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="1.9" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/></svg></div>
+      <div class="txt"><b>${b.name}</b><span>${gs} مجموعات · ${ts.length} متدرب · ${b.addr}</span></div>
+      <span class="chip ${pr?'':'grey'}">${pr} حاضر</span>
+      <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>`;
+  }).join('');
+
+  const last = presentTodayAll().sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,4);
+  const box = document.getElementById('home-last');
+  box.innerHTML = last.length ? last.map(a=>{
+    const t = byId(a.tid); if(!t) return '';
+    return `<div class="tr"><div class="av">${initial(t.name)}</div>
+      <div class="txt"><b>${t.name}</b><span>${branchOf(a.bid).name} · ${fmtTime(a.ts)}</span></div>
+      <span class="chip">حضر</span></div>`;
+  }).join('') : '<div class="empty">لا يوجد حضور مسجل اليوم بعد</div>';
+}
+
+/* ---------- TRAINEES ---------- */
+function openBranch(bid){ filterBid = bid; go('trainees'); }
+function renderTrainees(){
+  document.getElementById('tr-list-view').style.display='block';
+  document.getElementById('tr-group-view').style.display='none';
+  document.getElementById('branch-pills').innerHTML =
+    `<button class="pill ${filterBid==='all'?'on':''}" onclick="setFilter('all')">كل الفروع</button>` +
+    BRANCHES.map(b=>`<button class="pill ${filterBid===b.id?'on':''}" onclick="setFilter('${b.id}')">${b.name}</button>`).join('');
+
+  const gs = GROUPS.filter(g=>filterBid==='all'||g.bid===filterBid);
+  document.getElementById('groups').innerHTML = gs.map(g=>{
+    const ts = trainees.filter(t=>t.gid===g.id);
+    const pr = ts.filter(t=>presentToday(t.id)).length;
+    return `<div class="card grp" onclick="openGroup('${g.id}')">
+      <div class="bar"></div>
+      <div class="txt"><b>${g.name}</b>
+        <div class="meta">${branchOf(g.bid).name} · ${g.trainer}</div>
+        <div class="meta">${g.time}</div>
+        <div class="row"><span class="chip grey">${ts.length} متدرب</span><span class="chip">${pr} حاضر اليوم</span></div>
+      </div>
+      <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3c9dd" stroke-width="2.2" stroke-linecap="round" style="align-self:center"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>`;
+  }).join('') || '<div class="empty">لا توجد مجموعات في هذا الفرع</div>';
+}
+function setFilter(bid){ filterBid = bid; renderTrainees(); }
+function openGroup(gid){
+  openGid = gid;
+  const g = GROUPS.find(x=>x.id===gid);
+  document.getElementById('tr-list-view').style.display='none';
+  document.getElementById('tr-group-view').style.display='block';
+  document.getElementById('g-name').textContent = g.name;
+  document.getElementById('g-meta').textContent = branchOf(g.bid).name + ' · ' + g.trainer + ' · ' + g.time;
+  const ts = trainees.filter(t=>t.gid===gid);
+  document.getElementById('g-trainees').innerHTML = ts.map(t=>{
+    const p = presentToday(t.id);
+    return `<div class="tr">
+      <div class="av">${initial(t.name)}</div>
+      <div class="txt"><b>${t.name}</b><span>${maskPhone(t.phone)}</span></div>
+      <span class="chip ${p?'':'grey'}">${p?'حضر':'لم يحضر'}</span>
+      <button class="qr-btn" onclick="showQr('${t.id}')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1"/></svg>
+        QR
+      </button>
+    </div>`;
+  }).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToGroups(){ openGid=null; renderTrainees(); }
+
+/* ---------- QR ---------- */
+function showQr(tid){
+  const t = byId(tid); if(!t) return;
+  document.getElementById('qr-name').textContent = t.name;
+  document.getElementById('qr-id').textContent = t.id;
+  document.getElementById('qr-meta').textContent = groupOf(t).name + ' · ' + branchOf(t.bid).name + ' · ' + maskPhone(t.phone);
+  const box = document.getElementById('qr-box');
+  box.innerHTML = '';
+  if(typeof QRCode !== 'undefined'){
+    new QRCode(box, {text: tid, width: 210, height: 210, correctLevel: QRCode.CorrectLevel.M, colorDark:'#1a2035', colorLight:'#ffffff'});
+  } else {
+    box.innerHTML = '<div class="empty" style="width:210px">تعذر تحميل مولّد الكود — تأكد من الاتصال</div>';
+  }
+  document.getElementById('qr-sheet').classList.add('open');
+}
+function closeQr(){ document.getElementById('qr-sheet').classList.remove('open'); }
+
+/* ---------- SCAN ---------- */
+const CAM_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> ';
+const STOP_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> ';
+
+function renderScan(){
+  const today = presentTodayAll().sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  document.getElementById('scan-count').textContent = today.length + ' مسجل';
+  const box = document.getElementById('scan-today');
+  box.innerHTML = today.length ? today.slice(0,8).map(a=>{
+    const t = byId(a.tid); if(!t) return '';
+    return `<div class="tr"><div class="av">${initial(t.name)}</div>
+      <div class="txt"><b>${t.name}</b><span>${branchOf(a.bid).name} · ${fmtTime(a.ts)}</span></div>
+      <span class="chip">حضر</span></div>`;
+  }).join('') : '<div class="empty">لا يوجد حضور مسجل اليوم بعد</div>';
+}
+
+async function toggleCamera(){ if(scanning){ await stopCamera(); } else { await startCamera(); } }
+
+async function startCamera(){
+  const note = document.getElementById('cam-note');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    note.textContent = 'المتصفح لا يدعم الكاميرا هنا. افتح الرابط على الموبايل عبر HTTPS، أو استخدم إدخال الكود.';
+    return;
+  }
+  if(typeof Html5Qrcode === 'undefined'){
+    note.textContent = 'مكتبة قراءة الكود لم تتحمل. راجع الاتصال بالإنترنت أو استخدم إدخال الكود بالأسفل.';
+    return;
+  }
+  note.textContent = 'جارٍ تشغيل الكاميرا…';
+  try{
+    scanner = new Html5Qrcode('reader', {verbose:false});
+    await scanner.start({facingMode:'environment'}, {fps:10, qrbox:{width:230,height:230}}, onScan);
+    scanning = true;
+    document.getElementById('scan-idle').style.display = 'none';
+    document.getElementById('cam-btn').innerHTML = STOP_ICON + 'إيقاف الكاميرا';
+    note.textContent = '';
+  }catch(e){
+    scanner = null;
+    note.textContent = 'تعذر تشغيل الكاميرا. اسمح للموقع باستخدام الكاميرا من إعدادات المتصفح، أو استخدم إدخال الكود بالأسفل.';
+  }
+}
+
+async function stopCamera(silent){
+  if(!scanning || !scanner) return;
+  try{ await scanner.stop(); scanner.clear(); }catch(e){}
+  scanner = null; scanning = false;
+  const idle = document.getElementById('scan-idle'); if(idle) idle.style.display = 'grid';
+  const btn = document.getElementById('cam-btn'); if(btn) btn.innerHTML = CAM_ICON + 'تشغيل الكاميرا';
+}
+
+function onScan(text){
+  const now = Date.now();
+  if(now - lastScanAt < 2200) return;
+  lastScanAt = now;
+  const code = String(text||'').trim().toUpperCase();
+  const t = trainees.find(x=>x.id.toUpperCase()===code);
+  if(!t){ toast('كود غير معروف: ' + code); return; }
+  markTrainee(t);
+}
+
+function manualCheck(){
+  const el = document.getElementById('manual-code');
+  const code = el.value.trim().toUpperCase();
+  if(!code){ toast('اكتب كود المتدرب أولاً'); return; }
+  const t = trainees.find(x=>x.id.toUpperCase()===code);
+  if(!t){ toast('كود غير معروف: ' + code); return; }
+  el.value = '';
+  markTrainee(t);
+}
+
+function markTrainee(t){
+  const tk = todayStr();
+  const already = S.attendance.find(a=>a.tid===t.id && dayKey(a.ts)===tk);
+  if(already){ showDone(t, already); return; }
+  S.attendance.push({tid:t.id, gid:t.gid, bid:t.bid, ts:new Date().toISOString()});
+  save();
+  renderScan(); renderHome(); renderDash();
+  showDone(t, null);
+  if(navigator.vibrate) navigator.vibrate(70);
+}
+
+function showDone(t, existing){
+  const box = document.getElementById('done');
+  box.classList.toggle('warn', !!existing);
+  document.getElementById('done-title').textContent = existing ? 'مسجل بالفعل اليوم' : 'تم تسجيل الحضور';
+  document.getElementById('done-sub').textContent = t.name;
+  const rec = existing || S.attendance.filter(a=>a.tid===t.id && dayKey(a.ts)===todayStr()).pop();
+  document.getElementById('done-meta').innerHTML =
+    `<div>${groupOf(t).name} — ${branchOf(t.bid).name}</div>
+     <div>${rec ? fmtTime(rec.ts) : fmtTime(new Date())} · ${t.id}</div>`;
+  box.classList.add('open');
+  clearTimeout(doneTimer);
+  doneTimer = setTimeout(hideDone, 3800);
+}
+function hideDone(){ document.getElementById('done').classList.remove('open'); }
+
+/* ---------- DASHBOARD ---------- */
+function renderDash(){
+  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('ar-EG-u-nu-latn', AR_DY);
+  const total = trainees.length, pres = presentTodayAll().length, abs = Math.max(0,total-pres);
+  const pct = total ? Math.round(pres/total*100) : 0;
+  document.getElementById('d-total').textContent = pct + '%';
+  document.getElementById('d-present').textContent = pres + ' حاضر';
+  document.getElementById('d-absent').textContent = abs + ' غائب';
+  const bar = document.getElementById('d-bar');
+  bar.children[0].style.width = pct + '%';
+  bar.children[1].style.width = (100-pct) + '%';
+
+  document.getElementById('dash-branches').innerHTML = BRANCHES.map(b=>{
+    const ts = branchTrainees(b.id);
+    const p = ts.filter(t=>presentToday(t.id));
+    const a = ts.filter(t=>!presentToday(t.id));
+    const pp = ts.length ? Math.round(p.length/ts.length*100) : 0;
+    return `<div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div><b style="font-size:14.5px">${b.name}</b><div class="h-sub">${ts.length} متدرب · ${pp}% حضور</div></div>
+        <div style="text-align:left"><span class="chip">${p.length} حاضر</span> <span class="chip red">${a.length} غائب</span></div>
+      </div>
+      <div class="bar-track"><i class="p" style="width:${pp}%"></i><i class="a" style="width:${100-pp}%"></i></div>
+      ${a.length ? `<div class="absent"><div class="t">الغائبون اليوم (${a.length})</div><ul>${a.map(t=>`<li>${t.name}</li>`).join('')}</ul></div>` : `<div class="mini" style="color:#0b7d5a"><b>كل المتدربين حضروا اليوم</b></div>`}
+    </div>`;
+  }).join('');
+}
+
+/* ---------- PARENT ---------- */
+function renderParentPicker(){
+  const sel = document.getElementById('parent-pick');
+  const prev = sel.value;
+  sel.innerHTML = BRANCHES.map(b=>{
+    const opts = trainees.filter(t=>t.bid===b.id)
+      .map(t=>`<option value="${t.id}">${t.name} — ${groupOf(t).name}</option>`).join('');
+    return `<optgroup label="${b.name}">${opts}</optgroup>`;
+  }).join('');
+  if(prev) sel.value = prev;
+  renderParent();
+}
+
+function renderParent(){
+  const sel = document.getElementById('parent-pick');
+  const t = byId(sel.value) || trainees[0];
+  if(!t) return;
+  const g = groupOf(t), b = branchOf(t.bid);
+  const now = Date.now();
+  const sess = S.sessions.filter(s=>s.gid===t.gid && new Date(s.ts).getTime() <= now).sort((x,y)=>new Date(y.ts)-new Date(x.ts));
+  const present = sess.filter(s=>S.attendance.some(a=>a.tid===t.id && dayKey(a.ts)===dayKey(s.ts)));
+  const rate = sess.length ? Math.round(present.length/sess.length*100) : 0;
+
+  const rows = sess.slice(0,10).map(s=>{
+    const rec = S.attendance.find(a=>a.tid===t.id && dayKey(a.ts)===dayKey(s.ts));
+    const isToday = dayKey(s.ts)===todayStr();
+    const status = rec ? `<span class="chip">حضر</span>` : (isToday ? `<span class="chip grey">لم يُسجل بعد</span>` : `<span class="chip red">غاب</span>`);
+    return `<div class="hist"><span class="dot ${rec?'p':'a'}"></span>
+      <div class="txt"><b>${fmtDate(s.ts)}</b><span>${b.name} · ${fmtTime(s.ts)}</span></div>${status}</div>`;
+  }).join('');
+
+  document.getElementById('parent-body').innerHTML = `
+    <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:14px">
+      <div class="ring" style="--pct:${rate}%"><span>${rate}%</span></div>
+      <div style="flex:1">
+        <b style="font-size:15px">${t.name}</b>
+        <div class="h-sub">${g.name} · ${b.name}</div>
+        <div class="h-sub" style="direction:ltr;text-align:right">${maskPhone(t.phone)}</div>
+        <div class="mini"><span>حضر <b>${present.length}</b> من <b>${sess.length}</b> حصة</span></div>
+      </div>
+    </div>
+    <p class="h-sub" style="margin-top:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:9px 12px;font-weight:700">البيانات المعروضة هنا تجريبية فقط — لا يتم تخزين أي بيانات حقيقية لأولياء الأمور.</p>
+    <div class="sec-head"><h2>سجل الحضور</h2><span class="chip grey">آخر ${Math.min(10,sess.length)} حصة</span></div>
+    <div class="card">${rows || '<div class="empty">لا يوجد سجل بعد</div>'}</div>`;
+}
+
+/* ---------- MISC ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('on'), 2400);
+}
+function resetDemo(){
+  if(!confirm('سيتم حذف كل الحضور المسجل وإعادة البيانات التجريبية من جديد. متأكد؟')) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  location.reload();
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopCamera(true); });
+
+/* ---------- INIT ---------- */
+load();
+const startAt = (location.hash||'').replace('#','');
+if(['home','trainees','scan','dash','parent'].indexOf(startAt) > 0) go(startAt);
+renderHome();
+renderTrainees();
+renderScan();
+renderDash();
+renderParentPicker();
+</script>
+</body>
+</html>
