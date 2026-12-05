@@ -140,8 +140,8 @@ h1,h2,h3,p{margin:0}
 .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 auto;background:conic-gradient(var(--green) 0 var(--pct,80%),#eef1f8 0)}
 .ring span{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
 /* bottom nav */
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:40}
-.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#9aa1bb;cursor:pointer;padding:4px 0}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:40}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#9aa1bb;cursor:pointer;padding:4px 0}
 .nav button.on{color:var(--indigo)}
 .nav button.on svg{stroke:var(--indigo)}
 .nav svg{stroke:#9aa1bb;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -168,6 +168,48 @@ h1,h2,h3,p{margin:0}
 .demo-badge i{width:7px;height:7px;border-radius:50%;background:#f59e0b;flex:0 0 auto}
 .foot{text-align:center;font-size:10.5px;color:#a8afc6;padding:18px 0 6px}
 .foot button{background:none;border:0;color:#a8afc6;text-decoration:underline;font-size:10.5px;cursor:pointer}
+
+/* ---- ZenHR additions ---- */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#eef1f8;border-radius:14px;padding:4px;margin-top:12px}
+.seg button{border:0;background:none;border-radius:11px;padding:9px 4px;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.seg button svg{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.seg button.on{background:#fff;color:var(--indigo);box-shadow:0 2px 8px rgba(26,32,53,.08)}
+.lbl{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin:12px 0 6px}
+.lbl:first-child{margin-top:0}
+.code-big{direction:ltr;font-size:44px;font-weight:800;letter-spacing:8px;color:var(--indigo);text-align:center;background:var(--indigo-l);border-radius:16px;padding:14px 0 12px;margin-top:12px;line-height:1.1}
+.code-meta{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}
+.code-meta b{color:var(--ink)}
+.inp{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;background:#fff}
+.inp:focus{outline:2px solid var(--indigo-l);border-color:var(--indigo)}
+.inp.code{direction:ltr;text-align:center;font-size:22px;font-weight:800;letter-spacing:6px}
+.geo-site{display:flex;gap:10px;align-items:flex-start;background:var(--indigo-l);border-radius:14px;padding:12px;margin-top:12px}
+.geo-site b{font-size:13.5px;display:block}
+.geo-site span{font-size:11.5px;color:var(--muted)}
+.geo-res{margin-top:12px;border-radius:14px;padding:12px;font-size:12.5px;font-weight:700;display:none}
+.geo-res.ok{display:block;background:var(--green-l);color:#0b7d5a}
+.geo-res.bad{display:block;background:var(--red-l);color:#b91c1c}
+.chip.blue{background:#e6edff;color:#3452c9}
+.chip.amber{background:#fff4dc;color:#a15c07}
+.pay-total{background:linear-gradient(150deg,#4a5389,#5a63a0 55%,#4a5389);color:#fff;border-radius:22px;padding:18px;box-shadow:0 16px 34px rgba(74,83,137,.30);margin-top:12px}
+.pay-total .big{font-size:32px;font-weight:800;line-height:1.2;margin-top:4px}
+.pay-total .big small{font-size:14px;font-weight:700;opacity:.85;margin-inline-start:4px}
+.pay-total .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pay-total .row3 div{background:rgba(255,255,255,.13);border-radius:14px;padding:9px 6px;text-align:center}
+.pay-total .row3 b{display:block;font-size:17px;font-weight:800}
+.pay-total .row3 span{font-size:10.5px;opacity:.85}
+.tcard .head{display:flex;align-items:center;gap:10px}
+.tcard .head .txt{flex:1;min-width:0}
+.tcard .head b{font-size:14px;font-weight:800;display:block}
+.tcard .head span{font-size:11px;color:var(--muted)}
+.tcard .amt{font-size:17px;font-weight:800;color:var(--indigo);text-align:left;white-space:nowrap}
+.tcard .amt small{font-size:10.5px;color:var(--muted);font-weight:700}
+.tcard .rate{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-top:12px}
+.tcard .rate select,.tcard .rate input{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:700;background:#fff;color:var(--ink);width:100%}
+.tcard .rate input{direction:ltr;text-align:left}
+.tcard .stats2{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.tcard .stats2 b{color:var(--ink)}
+.tcard .gl{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.tcard .gl span{font-size:10.5px;background:#f2f4fa;border-radius:8px;padding:3px 8px;color:var(--muted);font-weight:700}
 @media(min-width:720px){
   .quick{grid-template-columns:repeat(3,1fr)}
 }
@@ -208,6 +250,10 @@ h1,h2,h3,p{margin:0}
       <button class="qa" onclick="go('dash')">
         <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>
         لوحة المالك
+      </button>
+      <button class="qa" onclick="go('pay')">
+        <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="2.8"/></svg></i>
+        مستحقات المدربين
       </button>
       <button class="qa" onclick="go('parent')">
         <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i>
@@ -251,7 +297,13 @@ h1,h2,h3,p{margin:0}
   <!-- ================= SCAN ================= -->
   <section class="screen" id="s-scan">
     <h1 class="h-title">تسجيل الحضور</h1>
-    <p class="h-sub">وجّه كاميرا الموبايل على كود المتدرب</p>
+    <p class="h-sub">اختر طريقة التسجيل</p>
+    <div class="seg" id="seg">
+      <button class="on" data-m="qr" onclick="setMethod('qr')"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg>كود QR</button>
+      <button data-m="code" onclick="setMethod('code')"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 12h.01M12 12h.01M17 12h.01"/></svg>كود ٦ أرقام</button>
+      <button data-m="geo" onclick="setMethod('geo')"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>الموقع</button>
+    </div>
+    <div id="m-qr">
 
     <div class="scan-wrap" style="margin-top:12px">
       <div id="reader"></div>
@@ -278,7 +330,43 @@ h1,h2,h3,p{margin:0}
       <button class="btn small" style="width:auto;padding-inline:18px" onclick="manualCheck()">تسجيل</button>
     </div>
 
-    <div class="sec-head"><h2>حضور اليوم</h2><span class="chip" id="scan-count">0</span></div>
+    </div>
+
+    <div id="m-code" style="display:none">
+      <div class="demo-badge" style="margin-top:12px"><i></i>تجريبي — في النسخة الفعلية المتدرب يدخل الكود من موبايله</div>
+      <div class="card">
+        <span class="lbl">١ — للمدرب: اختر المجموعة</span>
+        <select class="sel" id="code-group" onchange="showActiveCode()"></select>
+        <button class="btn green" style="margin-top:12px" onclick="genCode()">إنشاء كود الحصة</button>
+        <div id="code-out"></div>
+      </div>
+      <div class="card">
+        <span class="lbl">٢ — للمتدرب: اختر اسمك</span>
+        <select class="sel" id="code-trainee"></select>
+        <span class="lbl">اكتب الكود اللي قاله المدرب</span>
+        <input class="inp code" id="code-in" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
+        <button class="btn" style="margin-top:12px" onclick="submitCode()">سجّل حضوري</button>
+      </div>
+    </div>
+
+    <div id="m-geo" style="display:none">
+      <div class="demo-badge" style="margin-top:12px"><i></i>تجريبي — المواقع والإحداثيات للتوضيح فقط</div>
+      <div class="card">
+        <span class="lbl">للمدربين اللي بيدرسوا في مكان خارجي: اختر الحصة</span>
+        <select class="sel" id="geo-site" onchange="renderGeo()"></select>
+        <div class="geo-site" id="geo-info"></div>
+        <button class="btn green" style="margin-top:12px" onclick="geoCheckin(false)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          سجّل حضوري بموقعي
+        </button>
+        <button class="btn ghost small" style="margin-top:8px" onclick="geoCheckin(true)">محاكاة الوصول للموقع (ديمو)</button>
+        <div class="geo-res" id="geo-res"></div>
+      </div>
+      <div class="sec-head"><h2>حضور المدربين اليوم</h2><span class="chip blue" id="geo-count">0</span></div>
+      <div class="card" id="geo-today"><div class="empty">لا يوجد تسجيل مدربين اليوم بعد</div></div>
+    </div>
+
+    <div class="sec-head"><h2>حضور المتدربين اليوم</h2><span class="chip" id="scan-count">0</span></div>
     <div class="card" id="scan-today"><div class="empty">لا يوجد حضور مسجل اليوم بعد</div></div>
   </section>
 
@@ -298,6 +386,22 @@ h1,h2,h3,p{margin:0}
     </div>
     <div class="sec-head"><h2>الحضور حسب الفرع</h2></div>
     <div id="dash-branches"></div>
+  </section>
+
+  <!-- ================= PAYROLL ================= -->
+  <section class="screen" id="s-pay">
+    <div class="demo-badge"><i></i>بيانات تجريبية — لا يوجد طلاب حقيقيون</div>
+    <h1 class="h-title">مستحقات المدربين</h1>
+    <p class="h-sub">للمالك فقط · بتتحسب أوتوماتيك من الحضور المسجل</p>
+    <div class="pills" id="pay-months" style="margin-top:12px"></div>
+    <div class="pay-total" id="pay-total"></div>
+    <button class="btn green" style="margin-top:12px" onclick="exportCsv()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+      تصدير CSV
+    </button>
+    <div class="sec-head"><h2>المدربون</h2><span class="chip grey" id="pay-count">0</span></div>
+    <div id="pay-list"></div>
+    <p class="h-sub" style="margin-top:12px;text-align:center">الحصة بتتحسب لما يتسجل حضور متدرب فيها أو يسجل المدرب حضوره بالموقع</p>
   </section>
 
   <!-- ================= PARENT ================= -->
@@ -349,6 +453,9 @@ h1,h2,h3,p{margin:0}
   </button>
   <button data-s="scan" onclick="go('scan')">
     <svg width="21" height="21" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg>مسح
+  </button>
+  <button data-s="pay" onclick="go('pay')">
+    <svg width="21" height="21" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="2.8"/><path d="M6 10v5M18 10v5"/></svg>المستحقات
   </button>
   <button data-s="dash" onclick="go('dash')">
     <svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>اللوحة
@@ -483,8 +590,10 @@ function go(s){
   if(s==='trainees') renderTrainees();
   if(s==='scan') renderScan();
   if(s==='dash') renderDash();
+  if(s==='pay') renderPay();
   if(s==='parent') renderParentPicker();
   if(s!=='scan') stopCamera(true);
+  if(s==='scan') initMethods();
 }
 
 /* ---------- HOME ---------- */
@@ -513,7 +622,7 @@ function renderHome(){
     const t = byId(a.tid); if(!t) return '';
     return `<div class="tr"><div class="av">${initial(t.name)}</div>
       <div class="txt"><b>${t.name}</b><span>${branchOf(a.bid).name} · ${fmtTime(a.ts)}</span></div>
-      <span class="chip">حضر</span></div>`;
+      ${a.m==='code'?'<span class="chip blue">بالكود</span>':'<span class="chip">حضر</span>'}</div>`;
   }).join('') : '<div class="empty">لا يوجد حضور مسجل اليوم بعد</div>';
 }
 
@@ -653,11 +762,11 @@ function manualCheck(){
   markTrainee(t);
 }
 
-function markTrainee(t){
+function markTrainee(t, method){
   const tk = todayStr();
   const already = S.attendance.find(a=>a.tid===t.id && dayKey(a.ts)===tk);
   if(already){ showDone(t, already); return; }
-  S.attendance.push({tid:t.id, gid:t.gid, bid:t.bid, ts:new Date().toISOString()});
+  S.attendance.push({tid:t.id, gid:t.gid, bid:t.bid, ts:new Date().toISOString(), m:method||'qr'});
   save();
   renderScan(); renderHome(); renderDash();
   showDone(t, null);
@@ -764,15 +873,202 @@ function toast(msg){
 }
 function resetDemo(){
   if(!confirm('سيتم حذف كل الحضور المسجل وإعادة البيانات التجريبية من جديد. متأكد؟')) return;
-  try{ localStorage.removeItem(KEY); }catch(e){}
+  try{ [KEY,TKEY,RKEY,CKEY].forEach(k=>localStorage.removeItem(k)); }catch(e){}
   location.reload();
 }
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopCamera(true); });
 
+
+/* =========================================================
+   ZenHR additions: 3 attendance methods + trainer payroll
+   ========================================================= */
+const TKEY='bsmart.trainers.v1', RKEY='bsmart.rates.v1', CKEY='bsmart.codes.v1';
+const DUR = {g1:1.5,g2:2,g3:2,g4:1.5,g5:2,g6:1.5,g7:2};            // hours per session
+const OUTDOOR = [
+  {id:'o1', name:'حديقة الأزهر — نشاط خارجي', trainer:'أ. هبة عادل', gid:'g2', lat:30.0407, lon:31.2656, r:200},
+  {id:'o2', name:'ملعب النادي — حصة رياضية',   trainer:'م. أحمد سمير', gid:'g5', lat:30.0875, lon:31.3425, r:200},
+  {id:'o3', name:'الحديقة المركزية — محادثة', trainer:'أ. ياسمين فؤاد', gid:'g6', lat:29.9726, lon:30.9440, r:200}
+];
+const DEF_RATES = {'أ. سارة منصور':{mode:'hour',rate:150},'أ. هبة عادل':{mode:'hour',rate:140},'م. كريم فتحي':{mode:'session',rate:300},
+  'أ. منى شريف':{mode:'hour',rate:160},'م. أحمد سمير':{mode:'session',rate:280},'أ. ياسمين فؤاد':{mode:'hour',rate:130},'أ. طارق عبد الله':{mode:'hour',rate:170}};
+let TA = [];        // trainer check-ins {trainer,gid,bid,ts,m,dist,sim}
+let RATES = {};
+let payMonth = null;
+let curMethod = 'qr';
+const jget=(k,d)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):d}catch(e){return d}};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+TA = jget(TKEY,[]);
+RATES = Object.assign(JSON.parse(JSON.stringify(DEF_RATES)), jget(RKEY,{}));
+const trainerList = () => { const m={}; GROUPS.forEach(g=>{ (m[g.trainer]=m[g.trainer]||{name:g.trainer,groups:[],bids:{}}); m[g.trainer].groups.push(g); m[g.trainer].bids[g.bid]=1; }); return Object.values(m); };
+const nfmt = n => Number(n).toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:2});
+
+/* ---- method switcher ---- */
+function setMethod(m){
+  curMethod = m;
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on', b.dataset.m===m));
+  ['qr','code','geo'].forEach(x=>{ const el=document.getElementById('m-'+x); if(el) el.style.display = (x===m?'block':'none'); });
+  if(m!=='qr') stopCamera(true);
+  if(m==='code') renderCodePanel();
+  if(m==='geo') renderGeo();
+}
+function initMethods(){ setMethod(curMethod); }
+
+/* ---- 6-digit code ---- */
+function loadCodes(){ const now=Date.now(); return jget(CKEY,[]).filter(c=>c.exp>now); }
+let codeTimer=null;
+function renderCodePanel(){
+  const gs=document.getElementById('code-group'), ts=document.getElementById('code-trainee');
+  if(!gs.options.length){
+    gs.innerHTML = GROUPS.map(g=>`<option value="${g.id}">${g.name} — ${g.trainer}</option>`).join('');
+    ts.innerHTML = GROUPS.map(g=>`<optgroup label="${g.name}">`+trainees.filter(t=>t.gid===g.id).map(t=>`<option value="${t.id}">${t.name}</option>`).join('')+'</optgroup>').join('');
+  }
+  showActiveCode();
+}
+function showActiveCode(){
+  clearInterval(codeTimer);
+  const gid=document.getElementById('code-group').value;
+  const c = loadCodes().filter(x=>x.gid===gid).sort((a,b)=>b.exp-a.exp)[0];
+  const box=document.getElementById('code-out');
+  if(!c){ box.innerHTML=''; return; }
+  const tick=()=>{
+    const left=Math.max(0,Math.round((c.exp-Date.now())/1000));
+    if(left<=0){ clearInterval(codeTimer); box.innerHTML='<div class="code-meta">انتهت صلاحية الكود. اعمل كود جديد.</div>'; return; }
+    box.innerHTML=`<div class="code-big">${c.code}</div>
+      <div class="code-meta">قول الكود للمتدربين · صالح <b>${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</b> دقيقة</div>`;
+  };
+  tick(); codeTimer=setInterval(tick,1000);
+}
+function genCode(){
+  const gid=document.getElementById('code-group').value;
+  const code=String(Math.floor(100000+Math.random()*900000));
+  const list=loadCodes().filter(x=>x.gid!==gid);
+  list.push({code,gid,exp:Date.now()+10*60000});
+  jset(CKEY,list);
+  showActiveCode();
+  toast('تم إنشاء كود الحصة');
+}
+function submitCode(){
+  const code=document.getElementById('code-in').value.trim();
+  const tid=document.getElementById('code-trainee').value;
+  if(!/^\d{6}$/.test(code)){ toast('اكتب كود من ٦ أرقام'); return; }
+  const c=loadCodes().find(x=>x.code===code);
+  if(!c){ toast('الكود غلط أو منتهي'); return; }
+  const t=byId(tid);
+  if(!t || t.gid!==c.gid){ toast('الكود ده لمجموعة تانية'); return; }
+  document.getElementById('code-in').value='';
+  markTrainee(t,'code');
+}
+
+/* ---- geolocation (trainers) ---- */
+function hav(a,b,c,d){ const R=6371000,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);
+  const x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+function renderGeo(){
+  const sel=document.getElementById('geo-site');
+  if(!sel.options.length) sel.innerHTML=OUTDOOR.map(o=>`<option value="${o.id}">${o.trainer} — ${groupName(o.gid)}</option>`).join('');
+  const o=OUTDOOR.find(x=>x.id===sel.value)||OUTDOOR[0];
+  document.getElementById('geo-info').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a5389" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <div><b>${o.name}</b><span>${o.trainer} · لازم تكون في نطاق ${o.r} متر من المكان</span></div>`;
+  const rs=document.getElementById('geo-res'); rs.className='geo-res'; rs.textContent='';
+  const today=TA.filter(a=>dayKey(a.ts)===todayStr()).sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  document.getElementById('geo-count').textContent=today.length+' مسجل';
+  document.getElementById('geo-today').innerHTML=today.length?today.map(a=>`<div class="tr"><div class="av">${initial(a.trainer.replace(/^(أ\.|م\.)\s*/,''))}</div>
+    <div class="txt"><b>${a.trainer}</b><span>${groupName(a.gid)} · ${fmtTime(a.ts)} · ${Math.round(a.dist)} م</span></div>
+    <span class="chip ${a.sim?'amber':'blue'}">${a.sim?'محاكاة':'بالموقع'}</span></div>`).join(''):'<div class="empty">لا يوجد تسجيل مدربين اليوم بعد</div>';
+}
+const groupName = gid => (GROUPS.find(g=>g.id===gid)||{}).name||'—';
+function geoRecord(o,dist,sim){
+  const g=GROUPS.find(x=>x.id===o.gid);
+  const done=TA.find(a=>a.trainer===o.trainer&&a.gid===o.gid&&dayKey(a.ts)===todayStr());
+  const rs=document.getElementById('geo-res');
+  if(done){ rs.className='geo-res ok'; rs.textContent='سجّلت حضورك النهارده بالفعل الساعة '+fmtTime(done.ts); return; }
+  TA.push({trainer:o.trainer,gid:o.gid,bid:g.bid,ts:new Date().toISOString(),m:'geo',dist:dist,sim:!!sim});
+  jset(TKEY,TA);
+  renderGeo();
+  const r2=document.getElementById('geo-res'); r2.className='geo-res ok';
+  r2.textContent='تم تسجيل حضورك · على بعد '+Math.round(dist)+' م من '+o.name+(sim?' (محاكاة)':'');
+  toast('تم تسجيل حضور المدرب');
+}
+function geoCheckin(sim){
+  const o=OUTDOOR.find(x=>x.id===document.getElementById('geo-site').value)||OUTDOOR[0];
+  const rs=document.getElementById('geo-res');
+  if(sim){ geoRecord(o, 8+Math.random()*40, true); return; }
+  if(!navigator.geolocation){ rs.className='geo-res bad'; rs.textContent='المتصفح لا يدعم تحديد الموقع.'; return; }
+  rs.className='geo-res ok'; rs.textContent='جارٍ تحديد موقعك…';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const d=hav(pos.coords.latitude,pos.coords.longitude,o.lat,o.lon);
+    if(d<=o.r) geoRecord(o,d,false);
+    else { rs.className='geo-res bad'; rs.textContent='أنت بعيد '+Math.round(d)+' م عن '+o.name+'. لازم تكون في نطاق '+o.r+' م.'; }
+  }, err=>{ rs.className='geo-res bad'; rs.textContent='تعذر تحديد الموقع. اسمح للموقع بالوصول لموقعك من إعدادات المتصفح.'; }, {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+
+/* ---- payroll ---- */
+function monthKey(d){ const x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'); }
+function payMonths(){ const n=new Date(); const a=new Date(n.getFullYear(),n.getMonth()-1,1); return [monthKey(n),monthKey(a)]; }
+function monthLabel(k){ const [y,m]=k.split('-'); return new Date(+y,+m-1,1).toLocaleDateString('ar-EG-u-nu-latn',{month:'long',year:'numeric'}); }
+function computePay(ym){
+  return trainerList().map(tr=>{
+    const rt=RATES[tr.name]||{mode:'hour',rate:0};
+    let sessions=0, hours=0; const per=[];
+    tr.groups.forEach(g=>{
+      const held = S.sessions.filter(s=>s.gid===g.id && monthKey(s.ts)===ym && (
+        S.attendance.some(a=>a.gid===g.id && dayKey(a.ts)===dayKey(s.ts)) ||
+        TA.some(a=>a.gid===g.id && dayKey(a.ts)===dayKey(s.ts)))).length;
+      sessions+=held; hours+=held*(DUR[g.id]||1); per.push({g,held});
+    });
+    const amount = rt.mode==='hour' ? hours*rt.rate : sessions*rt.rate;
+    return {name:tr.name,bids:Object.keys(tr.bids),groups:tr.groups,per,sessions,hours,mode:rt.mode,rate:rt.rate,amount};
+  });
+}
+function renderPay(){
+  const ms=payMonths(); if(!payMonth) payMonth=ms[0];
+  document.getElementById('pay-months').innerHTML=ms.map(k=>`<button class="pill ${k===payMonth?'on':''}" onclick="setPayMonth('${k}')">${monthLabel(k)}</button>`).join('');
+  const rows=computePay(payMonth);
+  const tot=rows.reduce((s,r)=>s+r.amount,0), ses=rows.reduce((s,r)=>s+r.sessions,0), hrs=rows.reduce((s,r)=>s+r.hours,0);
+  document.getElementById('pay-total').innerHTML=`<div style="font-size:12px;opacity:.85">إجمالي مستحقات ${monthLabel(payMonth)}</div>
+    <div class="big">${nfmt(tot)}<small>ج.م</small></div>
+    <div class="row3"><div><b>${rows.length}</b><span>مدرب</span></div><div><b>${nfmt(ses)}</b><span>حصة</span></div><div><b>${nfmt(hrs)}</b><span>ساعة</span></div></div>`;
+  document.getElementById('pay-count').textContent=rows.length+' مدربين';
+  document.getElementById('pay-list').innerHTML=rows.map((r,i)=>`<div class="card tcard">
+    <div class="head"><div class="av">${initial(r.name.replace(/^(أ\.|م\.)\s*/,''))}</div>
+      <div class="txt"><b>${r.name}</b><span>${r.bids.map(b=>branchOf(b).name).join('، ')}</span></div>
+      <div class="amt">${nfmt(r.amount)} <small>ج.م</small></div></div>
+    <div class="stats2"><span>الحصص <b>${nfmt(r.sessions)}</b></span><span>الساعات <b>${nfmt(r.hours)}</b></span><span>${r.mode==='hour'?'سعر الساعة':'سعر السيشن'} <b>${nfmt(r.rate)}</b></span></div>
+    <div class="gl">${r.per.map(p=>`<span>${p.g.name} · ${p.held} حصة</span>`).join('')}</div>
+    <div class="rate">
+      <select onchange="setRate(${i},'mode',this.value)"><option value="hour" ${r.mode==='hour'?'selected':''}>بالساعة</option><option value="session" ${r.mode==='session'?'selected':''}>بالسيشن</option></select>
+      <input type="number" min="0" step="5" inputmode="numeric" value="${r.rate}" onchange="setRate(${i},'rate',this.value)" aria-label="السعر">
+    </div></div>`).join('');
+}
+function setPayMonth(k){ payMonth=k; renderPay(); }
+function setRate(i,field,val){
+  const name=trainerList()[i].name; const cur=RATES[name]||{mode:'hour',rate:0};
+  if(field==='rate'){ cur.rate=Math.max(0,parseFloat(val)||0); } else cur.mode=val;
+  RATES[name]=cur;
+  const o={}; Object.keys(RATES).forEach(k=>{o[k]=RATES[k]}); jset(RKEY,o);
+  renderPay();
+}
+function csvCell(v){ v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function buildCsv(){
+  const rows=computePay(payMonth);
+  const head=['المدرب','الفرع','المجموعات','الشهر','عدد الحصص','عدد الساعات','طريقة الحساب','السعر','المستحق (ج.م)'];
+  const lines=[head].concat(rows.map(r=>[r.name,r.bids.map(b=>branchOf(b).name).join(' / '),r.groups.map(g=>g.name).join(' / '),monthLabel(payMonth),r.sessions,r.hours,r.mode==='hour'?'بالساعة':'بالسيشن',r.rate,r.amount]));
+  lines.push(['الإجمالي','','','',rows.reduce((s,r)=>s+r.sessions,0),rows.reduce((s,r)=>s+r.hours,0),'','',rows.reduce((s,r)=>s+r.amount,0)]);
+  lines.push(['بيانات تجريبية - ديمو']);
+  return '\ufeff'+lines.map(l=>l.map(csvCell).join(',')).join('\r\n');
+}
+function exportCsv(){
+  const csv=buildCsv();
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bsmart-trainer-dues-'+payMonth+'.csv';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  toast('تم تصدير ملف CSV');
+}
+document.getElementById('code-group') && 0;
+
 /* ---------- INIT ---------- */
 load();
 const startAt = (location.hash||'').replace('#','');
-if(['home','trainees','scan','dash','parent'].indexOf(startAt) > 0) go(startAt);
+if(['home','trainees','scan','dash','parent','pay'].indexOf(startAt) > 0) go(startAt);
 renderHome();
 renderTrainees();
 renderScan();
